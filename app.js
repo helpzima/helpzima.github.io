@@ -1007,6 +1007,19 @@
     setInterval(tick, 1000);
   }
 
+  // Walk the chain of days from the given key (each day knows the next key) up to the first unfound one.
+  function resumeKey(key) {
+    var found = loadFound();
+    for (var i = 0; i < TOTAL; i++) {
+      var blob = (window.QUEST_DATA || {})[keyId(key)], d;
+      if (!blob) break;
+      try { d = decode(key, blob); } catch (e) { break; }
+      if (found.indexOf(d.day) < 0 || !d.next) return key;
+      key = d.next;
+    }
+    return key;
+  }
+
   function init() {
     var key = (new URLSearchParams(location.search).get('k') || '').trim();
     if (!key) return showLanding();
@@ -1014,6 +1027,15 @@
     if (!blob) return showLanding({ title: 'Карточка не найдена', text: 'Похоже, QR-код считался неправильно. Попробуй отсканировать ещё раз.' });
     var d;
     try { d = decode(key, blob); } catch (e) { return showLanding({ title: 'Карточка не читается', text: 'Попробуй отсканировать QR-код ещё раз.' }); }
+    // "Continue" card (?go=1, made from the day-1 key): jump to the first day whose piece is not found yet.
+    // If that day has not opened yet, its page shows the countdown.
+    if (new URLSearchParams(location.search).get('go') === '1') {
+      var target = resumeKey(key);
+      if (target !== key) {
+        location.replace('?k=' + encodeURIComponent(target) + (devMode() ? '&dev=1' : ''));
+        return;
+      }
+    }
     if (isOpen(d)) showDay(d); else showLocked(d);
   }
 
