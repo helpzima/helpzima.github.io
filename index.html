@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1795985671">
+<link rel="stylesheet" href="style.css?v=1795986488">
 </head>
 <body>
 <main class="wrap">
@@ -73,14 +73,21 @@
   </section>
 
   <!-- Reward -->
+  <!-- After solving: first "go and find it" (hunt), then the piece turns real -->
   <section id="reward" class="card reward" hidden>
+    <h2 class="hunt-title" id="huntTitle">Пора на поиски!</h2>
     <div class="reward-piece" id="rewardPiece"></div>
     <div class="reward-label" id="rewardLabel">Сегодняшняя фигура</div>
     <h2 class="reward-name" id="rewardName"></h2>
+    <p class="hunt-text" id="huntText"></p>
     <p class="story" id="storyText" hidden></p>
     <div class="clue">
       <div class="clue-label">Где искать</div>
       <p id="clueText"></p>
+    </div>
+    <div class="found-wrap" id="foundWrap">
+      <button class="btn found" id="btnFound" type="button">Нашла!</button>
+      <p class="found-note">Нажми, когда найдёшь</p>
     </div>
   </section>
 
@@ -103,9 +110,9 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="pieces.js?v=1795985671"></script>
-<script src="pieces3d.js?v=1795985671"></script>
-<script src="data.js?v=1795985671"></script>
-<script src="app.js?v=1795985671"></script>
+<script src="pieces.js?v=1795986488"></script>
+<script src="pieces3d.js?v=1795986488"></script>
+<script src="data.js?v=1795986488"></script>
+<script src="app.js?v=1795986488"></script>
 </body>
 </html>

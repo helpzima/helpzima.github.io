@@ -250,3 +250,13 @@ h1 { font-size: 27px; line-height: 1.15; }
   animation-name: snowfall, snowsway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; }
 @keyframes snowfall { to { top: 106%; } }
 @keyframes snowsway { from { margin-left: -12px; } to { margin-left: 12px; } }
+
+/* Hunt: after solving, before the piece is found */
+.hunt-title { font-size: 30px; margin: 4px 0 10px; letter-spacing: -.02em; }
+.hunt-text { font-size: 17px; line-height: 1.45; margin: 8px 0 4px; }
+.found-wrap { margin-top: 18px; }
+.btn.found { font-size: 17px; padding: 14px 40px; }
+.found-note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.reward.hunting .reward-label, .reward.hunting .reward-name, .reward.hunting .story { display: none; }
+.reward:not(.hunting) .hunt-title, .reward:not(.hunting) .hunt-text, .reward:not(.hunting) .found-wrap { display: none; }
+.reward:not(.hunting) .clue { opacity: .75; }

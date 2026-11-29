@@ -59,6 +59,16 @@
       if (s.indexOf(day) < 0) { s.push(day); localStorage.setItem('cq_solved', JSON.stringify(s)); }
     } catch (e) { /* private mode — fine */ }
   }
+  // Days whose piece she has actually found (pressed "Нашла!"). Only found pieces join the collection.
+  function loadFound() {
+    try { return JSON.parse(localStorage.getItem('cq_found') || '[]'); } catch (e) { return []; }
+  }
+  function saveFound(day) {
+    try {
+      var s = loadFound();
+      if (s.indexOf(day) < 0) { s.push(day); localStorage.setItem('cq_found', JSON.stringify(s)); }
+    } catch (e) { /* private mode — fine */ }
+  }
 
   // ---------- helpers ----------
   var $ = function (id) { return document.getElementById(id); };
@@ -673,7 +683,7 @@
 
   // ---------- page ----------
   function owned(day, solvedToday) {
-    var s = loadSolved();
+    var s = loadFound();
     for (var d = 1; d < day; d++) if (s.indexOf(d) < 0) s.push(d); // earlier cards imply earlier days
     if (solvedToday && s.indexOf(day) < 0) s.push(day);
     if (!solvedToday) s = s.filter(function (d) { return d !== day; });
@@ -683,7 +693,7 @@
   function showLanding(msg) {
     $('landing').hidden = false;
     if (msg) { $('landingTitle').textContent = msg.title; $('landingText').textContent = msg.text; }
-    var s = loadSolved();
+    var s = loadFound();
     if (s.length) renderCollection(s, null);
   }
 
@@ -728,26 +738,55 @@
       };
     }
 
-    function reveal(fresh) {
-      $('rewardPiece').innerHTML = pieces.map(function (p) { return flipHTML(p.c, p.t, fresh); }).join('');
-      if (fresh) setTimeout(function () {
-        [].forEach.call($('rewardPiece').querySelectorAll('.flipper'), function (f) { f.classList.add('flipped'); });
-      }, 1500);
-      $('rewardLabel').textContent = pieces.length > 1 ? 'Сегодняшние фигуры' : 'Сегодняшняя фигура';
+    // Reward card. hunting = solved, piece still hidden somewhere (flat icon + clue + "Нашла!");
+    // otherwise the piece is found: shown in its 3D look, collection and next quest below.
+    function fillReward(hunting) {
+      var many = pieces.length > 1;
+      $('rewardPiece').innerHTML = pieces.map(function (p) { return flipHTML(p.c, p.t, hunting); }).join('');
+      $('rewardLabel').textContent = many ? 'Сегодняшние фигуры' : 'Сегодняшняя фигура';
       $('rewardName').textContent = piecesName(pieces);
+      $('huntText').textContent = (many ? 'Наши друзья — ' : 'Наш друг — ') + piecesName(pieces).toLowerCase() +
+        (many ? ' — ждут тебя здесь:' : ' — ждёт тебя здесь:');
       $('clueText').textContent = d.clue;
       $('storyText').textContent = d.story || '';
       $('storyText').hidden = !d.story;
+      $('reward').classList.toggle('hunting', hunting);
       $('reward').hidden = false;
-      renderCollection(owned(d.day, true), fresh ? d.day : null);
-      showNext(d);
-      if (fresh) setTimeout(function () { $('reward').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 900);
     }
-    pz.onWin = function () { saveSolved(d.day); reveal(true); };
+    function showHunt() {
+      $('puzzle').hidden = true;
+      $('collectionBox').hidden = true;
+      $('nextWrap').hidden = true;
+      fillReward(true);
+      $('btnFound').onclick = found;
+      window.scrollTo(0, 0);
+    }
+    function found() {
+      saveFound(d.day);
+      $('reward').classList.remove('hunting');
+      [].forEach.call($('rewardPiece').querySelectorAll('.flipper'), function (f) { f.classList.add('flipped'); });
+      setTimeout(function () {
+        renderCollection(owned(d.day, true), d.day);
+        showNext(d);
+        $('collectionBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 1000);
+    }
+    function showFound() {
+      fillReward(false);
+      renderCollection(owned(d.day, true), null);
+      showNext(d);
+    }
+    pz.onWin = function () {
+      saveSolved(d.day);
+      if (loadFound().indexOf(d.day) >= 0) return showFound(); // replayed an already found day
+      setTimeout(showHunt, 1300); // let her see the mate first
+    };
 
-    if (alreadySolved) {
+    if (alreadySolved && loadFound().indexOf(d.day) < 0) {
+      showHunt(); // solved earlier, but the piece has not been found yet
+    } else if (alreadySolved) {
       setStatus('Эта задача уже решена. Можно решить ещё раз', 'good');
-      reveal(false);
+      showFound();
     } else {
       if (mode === 'mate') setStatus(side + ', твой ход');
       renderCollection(owned(d.day, false), null);
