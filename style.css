@@ -103,13 +103,20 @@ h1 { font-size: 27px; line-height: 1.15; }
 .reward-piece .pc { width: 100px; height: 100px; animation: pop .7s cubic-bezier(.2,1.6,.4,1); }
 @keyframes pop { from { transform: scale(.2) rotate(-25deg); opacity: 0; } }
 /* Reward flip: flat icon -> piece drawn after the 3D model */
-.flipper { position: relative; width: 100px; height: 100px; perspective: 500px; }
-.flip-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.35, 1.5, .5, 1); }
-.flipper.flipped .flip-in { transform: rotateY(180deg); }
-.flipper.instant .flip-in { transition: none; }
+/* No 3D transforms / backface tricks (Safari shows both sides): the flat icon squeezes to a line,
+   then the new piece opens out of it. Only one face is ever visible. */
+.flipper { position: relative; width: 100px; height: 100px; }
+.flip-in { position: absolute; inset: 0; }
+.face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.face.back { visibility: hidden; transform: scaleX(0); }
+.face.back .pc { animation: none; }
+.flipper.flipped .face.front { animation: flipOut .28s ease-in forwards; }
+.flipper.flipped .face.back { animation: flipIn .5s cubic-bezier(.2, 1.4, .4, 1) .28s forwards; }
+@keyframes flipOut { to { transform: scaleX(0); visibility: hidden; } }
+@keyframes flipIn { 0% { transform: scaleX(0); visibility: visible; } 100% { transform: none; visibility: visible; } }
+.flipper.instant .face.front { animation: none; visibility: hidden; }
+.flipper.instant .face.back { animation: none; visibility: visible; transform: none; }
 .flipper.instant .pc { animation: none; }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.face.back { transform: rotateY(180deg); }
 .reward-label { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--muted); margin-top: 6px; }
 .reward-name { font-size: 28px; margin: 2px 0 14px; }
 .clue {
