@@ -789,7 +789,7 @@
       showFound();
     } else {
       if (mode === 'mate') setStatus(side + ', твой ход');
-      renderCollection(owned(d.day, false), null);
+      // No collection under the board while solving: it appears after "Нашла!".
     }
     if (d.day === 1 && !introDone()) showIntro(d.welcome);
   }
