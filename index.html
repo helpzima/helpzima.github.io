@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Шахматный квест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1795984960">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">Шахматный квест</div>
+    <div class="chip" id="dayChip" hidden></div>
+  </header>
+
+  <!-- Landing (no / unknown key) -->
+  <section id="landing" class="card" hidden>
+    <h1 id="landingTitle">31 день — 32 фигуры</h1>
+    <p id="landingText">Каждый день — новая карточка с QR-кодом и шахматная задача.
+      Реши её и получи фигуру. Соберёшь все 32 — комплект твой.</p>
+  </section>
+
+  <!-- Locked until the day's opening time -->
+  <section id="locked" class="card locked" hidden>
+    <div class="lock-piece" id="lockPiece"></div>
+    <h1 id="lockTitle"></h1>
+    <p class="lock-text" id="lockText"></p>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <!-- Day 1: welcome screen (text + picture from config) before the matching game -->
+  <section id="welcome" class="card welcome" hidden>
+    <div class="welcome-img" id="welcomeImg" hidden></div>
+    <div class="welcome-text" id="welcomeText"></div>
+    <div class="intro-go"><button class="btn" id="btnWelcome" type="button">Начать</button></div>
+  </section>
+
+  <!-- Day 1: meet-the-pieces screen before the board -->
+  <section id="intro" class="card intro" hidden>
+    <h1>Знакомьтесь: команда</h1>
+    <p class="intro-sub" id="introSub">Перетащи каждую фигуру к её описанию.</p>
+    <div class="tray" id="tray"></div>
+    <ul class="glossary" id="glossary"></ul>
+    <div class="intro-go"><button class="btn" id="btnIntro" type="button" disabled>Сначала расставь фигуры</button></div>
+  </section>
+
+  <!-- Special days: what to do, shown before the board -->
+  <section id="task" class="card task" hidden>
+    <div class="task-label">Задание дня</div>
+    <h1 id="taskTitle"></h1>
+    <p class="task-text" id="taskText"></p>
+    <div class="intro-go"><button class="btn" id="btnTask" type="button">Начать</button></div>
+  </section>
+
+  <!-- Puzzle -->
+  <section id="puzzle" hidden>
+    <h1 class="title" id="pieceTitle"></h1>
+    <p class="prompt" id="prompt"></p>
+    <div class="board-shell">
+      <div class="board" id="board"></div>
+    </div>
+    <p class="status" id="status">&nbsp;</p>
+    <ul class="notes" id="notes" hidden></ul>
+    <div class="actions">
+      <button class="btn ghost" id="btnUndo" type="button" hidden>Назад</button>
+      <button class="btn ghost" id="btnReset" type="button">Заново</button>
+      <button class="btn" id="btnHint" type="button">Подсказка</button>
+    </div>
+  </section>
+
+  <!-- Reward -->
+  <section id="reward" class="card reward" hidden>
+    <div class="reward-piece" id="rewardPiece"></div>
+    <div class="reward-label" id="rewardLabel">Сегодняшняя фигура</div>
+    <h2 class="reward-name" id="rewardName"></h2>
+    <p class="story" id="storyText" hidden></p>
+    <div class="clue">
+      <div class="clue-label">Где искать</div>
+      <p id="clueText"></p>
+    </div>
+  </section>
+
+  <!-- Collection -->
+  <section id="collectionBox" class="card" hidden>
+    <div class="coll-head">
+      <h3>Коллекция</h3>
+      <span id="collCount"></span>
+    </div>
+    <div class="board mini" id="collection"></div>
+  </section>
+
+  <!-- Next quest (after solving) -->
+  <div class="next-wrap" id="nextWrap" hidden>
+    <a class="btn next" id="btnNext" href="#">Следующий квест →</a>
+    <p class="next-note" id="nextNote"></p>
+  </div>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="pieces.js?v=1795984960"></script>
+<script src="pieces3d.js?v=1795984960"></script>
+<script src="data.js?v=1795984960"></script>
+<script src="app.js?v=1795984960"></script>
+</body>
+</html>
