@@ -13,12 +13,13 @@
     'abcdefgh'.split('').forEach(function (f) {
       s.push({ c: 'w', t: 'p', sq: f + '2' }, { c: 'b', t: 'p', sq: f + '7' });
     });
-    s.push({ c: 'w', t: 'n', sq: 'b1' }, { c: 'w', t: 'n', sq: 'g1' });
-    s.push({ c: 'b', t: 'n', sq: 'b8' }, { c: 'b', t: 'n', sq: 'g8' });
-    s.push({ c: 'w', t: 'b', sq: 'c1' }, { c: 'w', t: 'b', sq: 'f1' });
-    s.push({ c: 'b', t: 'b', sq: 'c8' }, { c: 'b', t: 'b', sq: 'f8' });
-    s.push({ c: 'w', t: 'r', sq: 'a1' }, { c: 'w', t: 'r', sq: 'h1' });
-    s.push({ c: 'b', t: 'r', sq: 'a8' }, { c: 'b', t: 'r', sq: 'h8' });
+    // Pieces alternate too: white, black, white, black…
+    s.push({ c: 'w', t: 'n', sq: 'b1' }, { c: 'b', t: 'n', sq: 'b8' });
+    s.push({ c: 'w', t: 'n', sq: 'g1' }, { c: 'b', t: 'n', sq: 'g8' });
+    s.push({ c: 'w', t: 'b', sq: 'c1' }, { c: 'b', t: 'b', sq: 'c8' });
+    s.push({ c: 'w', t: 'b', sq: 'f1' }, { c: 'b', t: 'b', sq: 'f8' });
+    s.push({ c: 'w', t: 'r', sq: 'a1' }, { c: 'b', t: 'r', sq: 'a8' });
+    s.push({ c: 'w', t: 'r', sq: 'h1' }, { c: 'b', t: 'r', sq: 'h8' });
     s.push({ c: 'w', t: 'q', sq: 'd1' }, { c: 'b', t: 'q', sq: 'd8' });
     var days = s.map(function (p) { return [p]; });
     days.push([{ c: 'w', t: 'k', sq: 'e1' }, { c: 'b', t: 'k', sq: 'e8' }]); // finale: both kings
